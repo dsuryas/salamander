@@ -33,7 +33,7 @@ const validate = (data) => {
     const selected = new Date(data.appointmentDate);
     selected.setHours(0, 0, 0, 0);
     if (selected < todayStart) {
-      errs.date = APPOINTMENT_ERRORS.DATE_REQUIRED;
+      errs.date = APPOINTMENT_ERRORS.DATE_IN_PAST;
     } else if (selected.getTime() === todayStart.getTime() && now.getHours() >= 17) {
       errs.date = APPOINTMENT_ERRORS.DATE_NO_SLOTS_TODAY;
     }
@@ -164,7 +164,7 @@ export const Appointments = () => {
           <h1 className="text-3xl font-bold">My Appointments</h1>
           <p className="text-muted-foreground mt-2">Manage your medical appointments</p>
         </div>
-        <Button onClick={() => setShowForm(!showForm)}>
+        <Button onClick={() => { setShowForm(!showForm); setSuccessMessage(''); }}>
           Book Appointment
         </Button>
       </div>
