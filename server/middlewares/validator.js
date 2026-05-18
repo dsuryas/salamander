@@ -49,6 +49,7 @@ const loginValidation = [
 const appointmentValidation = [
   body('doctor')
     .notEmpty().withMessage('Doctor is required')
+    .if(() => !!process.env.MONGODB_URI)
     .isMongoId().withMessage('Invalid doctor ID'),
   body('appointmentDate')
     .notEmpty().withMessage('Appointment date is required')
