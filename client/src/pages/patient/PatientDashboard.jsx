@@ -29,7 +29,11 @@ export const PatientDashboard = () => {
         ]);
         setStats(statsResponse.stats);
         const appointments = appointmentsResponse.appointments || [];
-        setRecentAppointments(appointments.slice(0, 3));
+        const myAppointments = appointments.filter(a => {
+          const patientId = a.patient?._id || a.patient;
+          return patientId === user?._id || patientId === user?.id;
+        });
+        setRecentAppointments(myAppointments.slice(0, 3));
         const analyses = analysesResponse.analyses || [];
         setRecentAnalyses(analyses.slice(0, 3));
         setTrends(trendsResponse.trends || []);
